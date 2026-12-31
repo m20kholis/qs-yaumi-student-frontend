@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "293619722545",
+    "project_id": "qs-yaumi-a9171",
+    "storage_bucket": "qs-yaumi-a9171.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:293619722545:android:51d8f98712b6a9d88c6810",
+        "android_client_info": {
+          "package_name": "qs_yaumi.musyrif.gelis.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBl3_EqTzch3FZoUSOZlV8ngLc6FuWs-I8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:293619722545:android:ae62686a2ac31dfe8c6810",
+        "android_client_info": {
+          "package_name": "qs_yaumi.student.gelis.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBl3_EqTzch3FZoUSOZlV8ngLc6FuWs-I8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

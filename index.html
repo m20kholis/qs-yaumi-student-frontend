@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="UTF-8">
+  <link id="dynamic-favicon" rel="icon" href="/images/favicon-qs-yaumi.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="dynamic-title">QS Yaumi</title>
+  <script>
+    (function () {
+      var favicon = '/images/favicon-qs-yaumi.ico';
+      var title = 'QS Yaumi';
+      var iconPrefix = 'logo-qs-yaumi.jpeg';
+
+      document.getElementById('dynamic-favicon').href = favicon;
+      document.getElementById('dynamic-title').innerText = title;
+
+      // PWA Dynamic Manifest
+      var manifest = {
+        name: title,
+        short_name: title.replace(' Pay', '').replace(' Payments', ''),
+        description: "Aplikasi Mobile " + title,
+        theme_color: "#2892EB",
+        background_color: "#ffffff",
+        display: "standalone",
+        start_url: "/",
+        icons: [
+          {
+            src: "/images/" + iconPrefix,
+            sizes: "192x192",
+            type: "image/png",
+            purpose: "any"
+          },
+          {
+            src: "/images/" + iconPrefix,
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any"
+          },
+          {
+            src: "/images/" + iconPrefix,
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable"
+          }
+        ]
+      };
+
+      var manifestString = encodeURIComponent(JSON.stringify(manifest));
+      var manifestUrl = 'data:application/manifest+json;charset=utf-8,' + manifestString;
+
+      // Injeksi/Update apple-touch-icon untuk iOS agar tidak blur
+      var appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+      if (!appleIcon) {
+        appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        document.head.appendChild(appleIcon);
+      }
+      appleIcon.href = "/images/" + iconPrefix;
+
+      // Meta tags tambahan untuk iOS
+      var metaCapable = document.createElement('meta');
+      metaCapable.name = 'mobile-web-app-capable';
+      metaCapable.content = 'yes';
+      document.head.appendChild(metaCapable);
+
+      var metaStatus = document.createElement('meta');
+      metaStatus.name = 'mobile-web-app-status-bar-style';
+      metaStatus.content = 'default';
+      document.head.appendChild(metaStatus);
+
+      // Override rel="manifest" inject dari vite-plugin-pwa
+      var observer = new MutationObserver(function (mutations, me) {
+        var el = document.querySelector('link[rel="manifest"]');
+        if (el) {
+          el.href = manifestUrl;
+          me.disconnect();
+        }
+      });
+      observer.observe(document.head, { childList: true });
+
+      window.addEventListener('DOMContentLoaded', function () {
+        var el = document.querySelector('link[rel="manifest"]');
+        if (el) el.href = manifestUrl;
+      });
+    })();
+  </script>
+  <!-- Mencegah Browser Caching untuk index.html agar selalu memuat JS build terbaru -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- Boxicons CSS (v2.1.4 untuk class bxs-* dan v3.0.8) -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link href='https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css' rel='stylesheet'>
+  <link href='https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css' rel='stylesheet'>
+  <link href='https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/litepicker/dist/css/litepicker.css" />
+  <script src="https://cdn.jsdelivr.net/npm/litepicker/dist/litepicker.js"></script>
+  <style>
+    body {
+      background-color: #e8eff5;
+    }
+
+    .mobile-wrapper {
+      box-shadow: 0 0 40px rgba(241, 239, 239, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app" class="mobile-wrapper"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

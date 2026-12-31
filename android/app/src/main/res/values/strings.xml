@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">QS Yaumi</string>
+    <string name="title_activity_main">QS Yaumi</string>
+    <string name="package_name">qs_yaumi.student.gelis.app</string>
+    <string name="custom_url_scheme">qs_yaumi.student.gelis.app</string>
+</resources>

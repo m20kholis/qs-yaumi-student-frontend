@@ -1,0 +1,18 @@
+{
+  "appId": "qs_yaumi.student.gelis.app",
+  "appName": "QS Yaumi",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notification",
+      "iconColor": "#2892EB",
+      "sound": "umum_notification_sound.ogg"
+    }
+  }
+}
