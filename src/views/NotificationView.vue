@@ -275,16 +275,10 @@ const loadingStudent = ref(true)
 // Tab categories (Menambahkan kategori Akademik)
 const tabs = computed(() => {
   const unreadAkademik = notifications.value.filter(n => !n.read_at && !n.is_archived && ['akademik', 'tahfidz', 'mutabaah', 'presensi', 'daily'].includes(n.type)).length
-  const unreadTagihan = notifications.value.filter(n => !n.read_at && !n.is_archived && ['tagihan', 'pembayaran'].includes(n.type)).length
-  const unreadTabungan = notifications.value.filter(n => !n.read_at && !n.is_archived && n.type === 'tabungan').length
-  const unreadEmoney = notifications.value.filter(n => !n.read_at && !n.is_archived && ['emoney', 'kantin'].includes(n.type)).length
 
   return [
     { label: 'Semua', value: 'all', icon: 'bx bx-layer' },
     { label: 'Akademik', value: 'akademik', icon: 'bx bx-book-open', badge: unreadAkademik },
-    { label: 'Tagihan', value: 'tagihan', icon: 'bx bx-receipt', badge: unreadTagihan },
-    { label: 'Tabungan', value: 'tabungan', icon: 'bx bx-wallet', badge: unreadTabungan },
-    { label: 'E-Money', value: 'emoney', icon: 'bx bx-credit-card', badge: unreadEmoney },
     { label: 'Informasi', value: 'informasi', icon: 'bx bx-info-circle' },
     { label: 'Arsip', value: 'arsip', icon: 'bx bx-archive' }
   ]
@@ -315,10 +309,7 @@ const filteredNotifications = computed(() => {
   
   if (activeTab.value === 'all') return activeNotifs
   if (activeTab.value === 'akademik') return activeNotifs.filter(n => ['akademik', 'tahfidz', 'mutabaah', 'presensi', 'daily'].includes(n.type))
-  if (activeTab.value === 'tagihan') return activeNotifs.filter(n => ['tagihan', 'pembayaran'].includes(n.type))
-  if (activeTab.value === 'tabungan') return activeNotifs.filter(n => ['tabungan', 'keuangan'].includes(n.type))
-  if (activeTab.value === 'emoney') return activeNotifs.filter(n => ['emoney', 'kantin'].includes(n.type))
-  if (activeTab.value === 'informasi') return activeNotifs.filter(n => !['tagihan', 'pembayaran', 'tabungan', 'keuangan', 'emoney', 'kantin', 'akademik', 'tahfidz', 'mutabaah', 'presensi', 'daily'].includes(n.type))
+  if (activeTab.value === 'informasi') return activeNotifs.filter(n => !['akademik', 'tahfidz', 'mutabaah', 'presensi', 'daily'].includes(n.type))
   return activeNotifs
 })
 

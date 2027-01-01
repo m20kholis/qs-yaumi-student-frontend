@@ -74,15 +74,16 @@ export const useAuthStore = defineStore('auth', {
         const api = (await import('../api/axios')).default
         const res = await api.post('/listSiswa')
         if (res.data) {
-          this.studentsList = res.data
+          const list = Array.isArray(res.data) ? res.data : (Array.isArray(res.data?.data) ? res.data.data : [])
+          this.studentsList = list
           const remember = !!localStorage.getItem('token')
-          const str = JSON.stringify(res.data)
+          const str = JSON.stringify(list)
           if (remember) {
             localStorage.setItem('students_list', str)
           } else {
             sessionStorage.setItem('students_list', str)
           }
-          return res.data
+          return list
         }
       } catch (err) {
         console.error('Failed to fetch students list', err)
