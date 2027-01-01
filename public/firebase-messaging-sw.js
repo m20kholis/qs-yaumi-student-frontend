@@ -4,13 +4,13 @@ importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-com
 console.log('[firebase-messaging-sw.js] 🚀 Service Worker file loaded.');
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCHPB-WyahSMlyIgJkjSqWv8EAHJuaaC1c",
-    authDomain: "alabidin-payment-notification.firebaseapp.com",
-    projectId: "alabidin-payment-notification",
-    storageBucket: "alabidin-payment-notification.firebasestorage.app",
-    messagingSenderId: "201051978488",
-    appId: "1:201051978488:web:c8340ce4382b382349d90d",
-    measurementId: "G-YZKH253VFS"
+    apiKey: "AIzaSyAcm44ELF6WS4IZlZb27y71OM8L_gxD3YE",
+    authDomain: "qs-yaumi-a9171.firebaseapp.com",
+    projectId: "qs-yaumi-a9171",
+    storageBucket: "qs-yaumi-a9171.firebasestorage.app",
+    messagingSenderId: "293619722545",
+    appId: "1:293619722545:web:65ccb0abae53fd818c6810",
+    measurementId: "G-G60FP5R1T3"
 };
 
 try {

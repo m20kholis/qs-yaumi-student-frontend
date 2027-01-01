@@ -213,13 +213,13 @@ const requestNativeFirebaseToken = async () => {
 };
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCHPB-WyahSMlyIgJkjSqWv8EAHJuaaC1c",
-    authDomain: "alabidin-payment-notification.firebaseapp.com",
-    projectId: "alabidin-payment-notification",
-    storageBucket: "alabidin-payment-notification.firebasestorage.app",
-    messagingSenderId: "201051978488",
-    appId: "1:201051978488:web:c8340ce4382b382349d90d",
-    measurementId: "G-YZKH253VFS"
+    apiKey: "AIzaSyAcm44ELF6WS4IZlZb27y71OM8L_gxD3YE",
+    authDomain: "qs-yaumi-a9171.firebaseapp.com",
+    projectId: "qs-yaumi-a9171",
+    storageBucket: "qs-yaumi-a9171.firebasestorage.app",
+    messagingSenderId: "293619722545",
+    appId: "1:293619722545:web:65ccb0abae53fd818c6810",
+    measurementId: "G-G60FP5R1T3"
 };
 
 let app = null;
@@ -321,7 +321,7 @@ export const requestFirebaseToken = async () => {
 
             console.log("%c🔑 [Firebase 4/5] Mengambil FCM Registration Token dari Google FCM Server...", "color: #ff5722; font-weight: bold;");
             const token = await getToken(messaging, {
-                vapidKey: "BF26aga93lyycwCh54_piM4ehcpNhR_3wJUbfxyX_p5fnGy8j6F3-d4zVh-VJ_IWIm06NwnLGrloimGyA4avVrk",
+                vapidKey: "BEcrpF-e9W1XRVJOahcO1P7D8fm8qR1___MN4c_h3azwlt3eLk5XQOPmqWXtfV8fs222PeCACNofP3mw60ExUyU",
                 serviceWorkerRegistration: swRegistration
             });
 
@@ -363,7 +363,7 @@ export const removeFirebaseToken = async () => {
 
         const currentToken = await Promise.race([
             getToken(messaging, {
-                vapidKey: "BF26aga93lyycwCh54_piM4ehcpNhR_3wJUbfxyX_p5fnGy8j6F3-d4zVh-VJ_IWIm06NwnLGrloimGyA4avVrk"
+                vapidKey: "BEcrpF-e9W1XRVJOahcO1P7D8fm8qR1___MN4c_h3azwlt3eLk5XQOPmqWXtfV8fs222PeCACNofP3mw60ExUyU"
             }),
             new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 3000))
         ]).catch(() => null);
