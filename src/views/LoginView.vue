@@ -30,7 +30,7 @@ const units = ref([])
 const selectedUnit = ref("")
 const selectedDatabase = ref("")
 
-const appLogo = computed(() => '/images/logo-qs-yaumi.jpeg');
+const appLogo = computed(() => '/images/qs-yaumi-iconapp.webp');
 
 const submit = async () => {
   error.value = ""
