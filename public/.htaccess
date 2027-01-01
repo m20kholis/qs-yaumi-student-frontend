@@ -1,0 +1,27 @@
+
+# 1. File-file kritis yang SELALU wajib dicek versinya dan TIDAK BOLEH dicache oleh browser
+<FilesMatch "(index\.html|version\.json|sw\.js|service-worker\.js|workbox-.*\.js|firebase-messaging-sw\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0, post-check=0, pre-check=0"
+    Header set Pragma "no-cache"
+    Header set Expires "Thu, 01 Jan 1970 00:00:00 GMT"
+</FilesMatch>
+
+# 2. File aset ter-bundling (memiliki hash unik di folder assets/ atau fonts/images) yang aman di-cache
+<FilesMatch "\.(css|js|png|jpe?g|gif|svg|webp|woff2?|ttf|eot|ico)$">
+    <If "%{REQUEST_URI} !~ /(index\.html|version\.json|sw\.js|service-worker\.js|workbox-.*\.js|firebase-messaging-sw\.js)/">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</FilesMatch>
+
+FileETag MTime Size
+Header unset ETag
+Header set ETag "%{UNIQUE_ID}e"
+
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+# Tambahkan pengecualian explicit untuk folder images dan assets
+RewriteCond %{REQUEST_URI} !^/images/
+RewriteCond %{REQUEST_URI} !^/assets/
+RewriteRule ^(.*)$ index.html [L]
